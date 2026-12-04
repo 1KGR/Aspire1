@@ -73,7 +73,7 @@ class PushNotificationClient {
         // Fetch VAPID public key from backend
         let publicKey = 'BEl62iUYgUivxIkv69yViEuiBIa-Ib9-SkvMeAtA3LFgDzkrxZ_WJJTUbTHYWP_VRJNQGP3h0C9InaoCqUkK280';
         try {
-          const res = await fetch(apiUrl('/api/notifications/vapid-public-key');
+          const res = await fetch(apiUrl('/api/notifications/vapid-public-key'));
           if (res.ok) {
             const data = await res.json();
             if (data.publicKey) publicKey = data.publicKey;

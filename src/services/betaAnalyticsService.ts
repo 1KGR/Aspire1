@@ -377,7 +377,7 @@ export class BetaAnalyticsService {
    */
   public static async fetchModeratorMetrics(): Promise<import('../types/beta').BetaAggregatedMetrics | null> {
     try {
-      const res = await fetch(apiUrl('/api/beta/metrics');
+      const res = await fetch(apiUrl('/api/beta/metrics'));
       if (!res.ok) return null;
       const data = await res.json();
       return data.metrics;
@@ -391,7 +391,7 @@ export class BetaAnalyticsService {
    */
   public static async exportBetaData(): Promise<any> {
     try {
-      const res = await fetch(apiUrl('/api/beta/export');
+      const res = await fetch(apiUrl('/api/beta/export'));
       if (!res.ok) throw new Error('Export failed');
       return await res.json();
     } catch (err: any) {

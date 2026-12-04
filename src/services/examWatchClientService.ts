@@ -18,7 +18,7 @@ export class ExamWatchClientService {
    */
   static async getVerifiedSources(): Promise<ExamSource[]> {
     try {
-      const res = await fetch(apiUrl('/api/exam-watch/sources');
+      const res = await fetch(apiUrl('/api/exam-watch/sources'));
       if (res.ok) {
         const data = await res.json();
         const sources = data.sources || [];

@@ -1,0 +1,357 @@
+[
+  {
+    "screenId": "welcome",
+    "expectedTitle": "Your Goal. One Clear Path.",
+    "title": "Your Goal.\nOne Clear Path.",
+    "allHeadings": [
+      "Your Goal.\nOne Clear Path."
+    ],
+    "buttonCount": 3,
+    "primaryCta": "None detected",
+    "buttons": [
+      {
+        "text": "",
+        "disabled": false,
+        "ariaLabel": "Go back to Profile Setup"
+      },
+      {
+        "text": "Skip",
+        "disabled": false,
+        "ariaLabel": ""
+      },
+      {
+        "text": "Personalize Your Plan",
+        "disabled": false,
+        "ariaLabel": ""
+      }
+    ],
+    "hasInputs": false,
+    "hasOverflow": false,
+    "snippet": "Aspire1 Skip INTELLIGENT EXAM ECOSYSTEM Welcome, KGR Your Goal. One Clear Path.  Designed specifically for serious aspirants. No coaching noise. No information overload. Only what you must master toda"
+  },
+  {
+    "screenId": "profile-setup",
+    "expectedTitle": "Profile Setup",
+    "title": "What should we call you?",
+    "allHeadings": [
+      "What should we call you?"
+    ],
+    "buttonCount": 7,
+    "primaryCta": "Continue",
+    "buttons": [
+      {
+        "text": "",
+        "disabled": false,
+        "ariaLabel": "Go back"
+      },
+      {
+        "text": "📖 ✓",
+        "disabled": false,
+        "ariaLabel": ""
+      },
+      {
+        "text": "🎓",
+        "disabled": false,
+        "ariaLabel": ""
+      },
+      {
+        "text": "🔥",
+        "disabled": false,
+        "ariaLabel": ""
+      },
+      {
+        "text": "🧠",
+        "disabled": false,
+        "ariaLabel": ""
+      }
+    ],
+    "hasInputs": true,
+    "hasOverflow": false,
+    "snippet": "PHASE 1 · GOAL & TIMELINE • Profile Setup PROFILE SETUP What should we call you?  Your name helps Aspire1 personalize daily study sessions, progress updates, and exam milestones.  Why is Aspire1 askin"
+  },
+  {
+    "screenId": "exam-select",
+    "expectedTitle": "Target Examinations",
+    "title": "Target Examinations",
+    "allHeadings": [
+      "Target Examinations"
+    ],
+    "buttonCount": 6,
+    "primaryCta": "Confirm & Proceed",
+    "buttons": [
+      {
+        "text": "",
+        "disabled": false,
+        "ariaLabel": "Previous step"
+      },
+      {
+        "text": "TNPSC (Active)",
+        "disabled": false,
+        "ariaLabel": ""
+      },
+      {
+        "text": "SSC (Upcoming)",
+        "disabled": false,
+        "ariaLabel": ""
+      },
+      {
+        "text": "UPSC (Upcoming)",
+        "disabled": false,
+        "ariaLabel": ""
+      },
+      {
+        "text": "BANKING (Upcoming)",
+        "disabled": false,
+        "ariaLabel": ""
+      }
+    ],
+    "hasInputs": false,
+    "hasOverflow": false,
+    "snippet": "PHASE 1 · GOAL & TIMELINE • Target Exams Target Examinations  Select one or multiple exams. Aspire1 coordinates overlapping syllabus portions so you prepare efficiently.  Why is Aspire1 asking me this"
+  },
+  {
+    "screenId": "target-year",
+    "expectedTitle": "Target Preparation Year",
+    "title": "Target Preparation Year",
+    "allHeadings": [
+      "Target Preparation Year"
+    ],
+    "buttonCount": 3,
+    "primaryCta": "Confirm Target Timeline",
+    "buttons": [
+      {
+        "text": "Yes, as Experience Real exam-hall pacing ✓",
+        "disabled": false,
+        "ariaLabel": ""
+      },
+      {
+        "text": "No, Target Only Focus on 2027",
+        "disabled": false,
+        "ariaLabel": ""
+      },
+      {
+        "text": "Confirm Target Timeline",
+        "disabled": false,
+        "ariaLabel": ""
+      }
+    ],
+    "hasInputs": false,
+    "hasOverflow": false,
+    "snippet": "PHASE 1 · GOAL & TIMELINE • Target Year Target Preparation Year  When do you plan to take your primary target examination?  Why is Aspire1 asking me this? Your target year calibrates the weekly syllab"
+  },
+  {
+    "screenId": "knowledge-level",
+    "expectedTitle": "Current Knowledge Level",
+    "title": "Current Knowledge Level",
+    "allHeadings": [
+      "Current Knowledge Level"
+    ],
+    "buttonCount": 1,
+    "primaryCta": "Select & Continue",
+    "buttons": [
+      {
+        "text": "Select & Continue",
+        "disabled": false,
+        "ariaLabel": ""
+      }
+    ],
+    "hasInputs": false,
+    "hasOverflow": false,
+    "snippet": "PHASE 2 · YOUR RHYTHM & METHOD • Knowledge Level Current Knowledge Level  AI will calibrate explanation depth and question difficulty to prevent frustration or boredom.  Why is Aspire1 asking me this?"
+  },
+  {
+    "screenId": "study-time",
+    "expectedTitle": "Daily Study Time",
+    "title": "Daily Study Commitment",
+    "allHeadings": [
+      "Daily Study Commitment"
+    ],
+    "buttonCount": 2,
+    "primaryCta": "Confirm Daily Rhythm",
+    "buttons": [
+      {
+        "text": "",
+        "disabled": false,
+        "ariaLabel": "Previous step"
+      },
+      {
+        "text": "Confirm Daily Rhythm",
+        "disabled": false,
+        "ariaLabel": ""
+      }
+    ],
+    "hasInputs": false,
+    "hasOverflow": false,
+    "snippet": "PHASE 2 · YOUR RHYTHM & METHOD • Daily Study Time Daily Study Commitment  Quality over quantity. The AI dynamically scales your daily syllabus blocks without guilt-inducing backlogs.  Why is Aspire1 a"
+  },
+  {
+    "screenId": "academy-setup",
+    "expectedTitle": "Academy & Coaching Sync",
+    "title": "Academy & Coaching Sync",
+    "allHeadings": [
+      "Academy & Coaching Sync"
+    ],
+    "buttonCount": 4,
+    "primaryCta": "Save Academy & Continue",
+    "buttons": [
+      {
+        "text": "",
+        "disabled": false,
+        "ariaLabel": "Previous step"
+      },
+      {
+        "text": "Attending Coaching",
+        "disabled": false,
+        "ariaLabel": ""
+      },
+      {
+        "text": "Pure Self-Study",
+        "disabled": false,
+        "ariaLabel": ""
+      },
+      {
+        "text": "Save Academy & Continue",
+        "disabled": false,
+        "ariaLabel": ""
+      }
+    ],
+    "hasInputs": true,
+    "hasOverflow": false,
+    "snippet": "PHASE 2 · YOUR RHYTHM & METHOD • Coaching Alignment Academy & Coaching Sync  Optional: Sync your coaching institute portions so Aspire1 reinforces your class topics with PYQs instead of duplicating wo"
+  },
+  {
+    "screenId": "language-setup",
+    "expectedTitle": "Language Architecture",
+    "title": "Language Preferences",
+    "allHeadings": [
+      "Language Preferences"
+    ],
+    "buttonCount": 3,
+    "primaryCta": "Confirm Language Selection",
+    "buttons": [
+      {
+        "text": "",
+        "disabled": false,
+        "ariaLabel": "Previous step"
+      },
+      {
+        "text": "Customize Teaching vs Question Language independently",
+        "disabled": false,
+        "ariaLabel": ""
+      },
+      {
+        "text": "Confirm Language Selection",
+        "disabled": false,
+        "ariaLabel": ""
+      }
+    ],
+    "hasInputs": false,
+    "hasOverflow": false,
+    "snippet": "PHASE 2 · YOUR RHYTHM & METHOD • Language Preferences Language Preferences  Aspire1 keeps interface, teaching, and question languages independent so you can study in Tamil while navigating in English,"
+  },
+  {
+    "screenId": "assessment",
+    "expectedTitle": "Initial Diagnostic Assessment",
+    "title": "டாக்டர் பி.ஆர். அம்பேத்கர் இந்திய அரசியலமைப்பின் \"இதயம் மற்றும் ஆன்மா\" என்று குறிப்பிட்ட உறுப்பு (Article) எது?",
+    "allHeadings": [
+      "டாக்டர் பி.ஆர். அம்பேத்கர் இந்திய அரசியலமைப்பின் \"இதயம் மற்றும் ஆன்மா\" என்று குறிப்பிட்ட உறுப்பு (Article) எது?"
+    ],
+    "buttonCount": 3,
+    "primaryCta": "Next Question",
+    "buttons": [
+      {
+        "text": "",
+        "disabled": false,
+        "ariaLabel": "Previous step"
+      },
+      {
+        "text": "Skip",
+        "disabled": false,
+        "ariaLabel": ""
+      },
+      {
+        "text": "Next Question",
+        "disabled": true,
+        "ariaLabel": ""
+      }
+    ],
+    "hasInputs": false,
+    "hasOverflow": false,
+    "snippet": "PHASE 3 · DIAGNOSTIC & LAUNCH • Question 1 of 3 Skip Why is Aspire1 asking me this? This quick 3-question diagnostic identifies your baseline subject retention so your Day 1 plan focuses on high-yield"
+  },
+  {
+    "screenId": "plan-preview",
+    "expectedTitle": "Personalized Blueprint",
+    "title": "KGR, your preparation plan is ready.",
+    "allHeadings": [
+      "KGR, your preparation plan is ready."
+    ],
+    "buttonCount": 2,
+    "primaryCta": "Enter Aspire1",
+    "buttons": [
+      {
+        "text": "",
+        "disabled": false,
+        "ariaLabel": "Go back"
+      },
+      {
+        "text": "Enter Aspire1",
+        "disabled": false,
+        "ariaLabel": ""
+      }
+    ],
+    "hasInputs": false,
+    "hasOverflow": false,
+    "snippet": "PHASE 3 · DIAGNOSTIC & LAUNCH • Your Blueprint YOUR PERSONALIZED BLUEPRINT KGR, your preparation plan is ready.  Synthesized deterministically from your target exam, available hours, and diagnostic ba"
+  },
+  {
+    "screenId": "home",
+    "expectedTitle": "Home Calm Desk",
+    "title": "3 Traps Requiring Attention",
+    "allHeadings": [
+      "3 Traps Requiring Attention",
+      "TNPSC Combined Civil Services Examination II (Group II & IIA Preliminary)",
+      "TURN REVISION TIME INTO SMART TIME",
+      "PRIMARY NEXT MOVE",
+      "வினா பொறி மீட்பு: அடிப்படை உரிமைகள் & பேராணைகள்",
+      "NEEDS ATTENTION",
+      "MY PHYSICAL BOOKSHELF",
+      "SUPPORTING TOOLS",
+      "General Tamil Master Book (Class 6th–12th)",
+      "Authenticated PYQs",
+      "Ask Aspire AI"
+    ],
+    "buttonCount": 55,
+    "primaryCta": "Next milestone · Unit 5: Fundamental Rights & Constitutional Writs",
+    "buttons": [
+      {
+        "text": "Find Anything⌘K",
+        "disabled": false,
+        "ariaLabel": ""
+      },
+      {
+        "text": "My World",
+        "disabled": false,
+        "ariaLabel": ""
+      },
+      {
+        "text": "Smart Library3D",
+        "disabled": false,
+        "ariaLabel": ""
+      },
+      {
+        "text": "Today's Plan",
+        "disabled": false,
+        "ariaLabel": ""
+      },
+      {
+        "text": "Practice",
+        "disabled": false,
+        "ariaLabel": ""
+      }
+    ],
+    "hasInputs": false,
+    "hasOverflow": false,
+    "snippet": "Aspire1 Find KGR 2 Welcome back, KGR — Your personal learning space is calibrated for today’s session. PERSISTENCE • Thiruvalluvar (Kural 619)  \"Even if destiny seems unyielding, persistent discipline"
+  }
+]

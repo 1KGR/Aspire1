@@ -1,0 +1,508 @@
+// Aspire1 Production Database Schema
+// PostgreSQL via Prisma ORM
+// Run: npm run db:migrate to apply to a connected database
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ============================================================
+// USERS & IDENTITY
+// ============================================================
+
+model User {
+  id                 String   @id @default(cuid())
+  email              String?  @unique
+  phone              String?  @unique
+  firebaseUid        String?  @unique @map("firebase_uid")
+  name               String?
+  uiLanguage         String   @default("en") @map("ui_language")
+  learningLanguage   String   @default("ta") @map("learning_language")
+  knowledgeLevel     String   @default("intermediate") @map("knowledge_level")
+  dailyStudyMinutes  Int      @default(90) @map("daily_study_minutes")
+  targetYear         Int?     @map("target_year")
+  onboardingCompleted Boolean @default(false) @map("onboarding_completed")
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  // Relations — all cascade on delete
+  sessions           UserSession[]
+  profile            Profile?
+  preferences        UserPreference?
+  examTargets        ExamTarget[]
+  dailyPlans         DailyPlan[]
+  knowledgeProgress  KnowledgeProgress[]
+  practiseSessions   PracticeSession[]
+  questionAttempts   QuestionAttempt[]
+  mistakes           Mistake[]
+  mockAttempts       MockAttempt[]
+  academyDocs        AcademyDoc[]
+  notifications      Notification[]
+  deletionJobs       DeletionJob[]
+  aiUsageLogs        AiUsageLog[]
+
+  @@map("users")
+}
+
+model UserSession {
+  token       String   @id
+  userId      String   @map("user_id")
+  provider    String   @default("jwt")
+  firebaseUid String?  @map("firebase_uid")
+  createdAt   DateTime @default(now()) @map("created_at")
+  expiresAt   DateTime @map("expires_at")
+
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("user_sessions")
+}
+
+model OtpRecord {
+  contact    String   @id
+  otp        String
+  expiresAt  DateTime @map("expires_at")
+  attempts   Int      @default(0)
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@map("otp_records")
+}
+
+// ============================================================
+// USER PROFILE & PREFERENCES
+// ============================================================
+
+model Profile {
+  id              String   @id @default(cuid())
+  userId          String   @unique @map("user_id")
+  displayName     String?  @map("display_name")
+  avatarUrl       String?  @map("avatar_url")
+  bio             String?
+  state           String?
+  district        String?
+  educationLevel  String?  @map("education_level")
+  workingStatus   String?  @map("working_status")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("profiles")
+}
+
+model UserPreference {
+  id                  String   @id @default(cuid())
+  userId              String   @unique @map("user_id")
+  notificationsEnabled Boolean @default(true) @map("notifications_enabled")
+  examWatchEnabled    Boolean  @default(true) @map("exam_watch_enabled")
+  quietHoursStart     String?  @map("quiet_hours_start")
+  quietHoursEnd       String?  @map("quiet_hours_end")
+  pushToken           String?  @map("push_token")
+  createdAt           DateTime @default(now()) @map("created_at")
+  updatedAt           DateTime @updatedAt @map("updated_at")
+
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_preferences")
+}
+
+// ============================================================
+// EXAM TARGETS
+// ============================================================
+
+model ExamTarget {
+  id          String   @id @default(cuid())
+  userId      String   @map("user_id")
+  examId      String   @map("exam_id")
+  examCode    String   @map("exam_code")
+  examName    String   @map("exam_name")
+  targetDate  DateTime? @map("target_date")
+  priority    Int      @default(1)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("exam_targets")
+}
+
+// ============================================================
+// STUDY PLANS
+// ============================================================
+
+model DailyPlan {
+  id          String   @id @default(cuid())
+  userId      String   @map("user_id")
+  date        String   // YYYY-MM-DD
+  totalTasks  Int      @default(0) @map("total_tasks")
+  completed   Int      @default(0)
+  data        Json     // Full plan JSON including tasks array
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, date])
+  @@index([userId])
+  @@map("daily_plans")
+}
+
+// ============================================================
+// KNOWLEDGE & PROGRESS
+// ============================================================
+
+model KnowledgeProgress {
+  id          String   @id @default(cuid())
+  userId      String   @map("user_id")
+  topicId     String   @map("topic_id")
+  status      String   @default("not_started") // not_started | in_progress | completed | mastered
+  score       Float?
+  lastStudied DateTime? @map("last_studied")
+  data        Json?
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, topicId])
+  @@index([userId])
+  @@index([status])
+  @@map("knowledge_progress")
+}
+
+// ============================================================
+// PRACTICE & ASSESSMENTS
+// ============================================================
+
+model PracticeSession {
+  id          String   @id @default(cuid())
+  userId      String   @map("user_id")
+  examId      String   @map("exam_id")
+  topicId     String?  @map("topic_id")
+  mode        String   // PRACTICE | MOCK | REVISION
+  totalQ      Int      @map("total_q")
+  correct     Int
+  score       Float?
+  timeTakenMs Int?     @map("time_taken_ms")
+  data        Json?
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([examId])
+  @@map("practice_sessions")
+}
+
+model QuestionAttempt {
+  id           String   @id @default(cuid())
+  userId       String   @map("user_id")
+  questionId   String   @map("question_id")
+  sessionId    String?  @map("session_id")
+  selectedOpt  Int?     @map("selected_opt")
+  isCorrect    Boolean  @map("is_correct")
+  timeTakenMs  Int?     @map("time_taken_ms")
+  source       String?  // PYQ | AI_PRACTICE | MOCK
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([questionId])
+  @@map("question_attempts")
+}
+
+model Mistake {
+  id           String   @id @default(cuid())
+  userId       String   @map("user_id")
+  questionId   String   @map("question_id")
+  topicId      String?  @map("topic_id")
+  diagnosisType String? @map("diagnosis_type") // CONCEPT_GAP | MEMORY_LAPSE | CARELESS
+  resolved     Boolean  @default(false)
+  resolvedAt   DateTime? @map("resolved_at")
+  data         Json?
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([resolved])
+  @@map("mistakes")
+}
+
+model MockAttempt {
+  id          String   @id @default(cuid())
+  userId      String   @map("user_id")
+  examId      String   @map("exam_id")
+  score       Float?
+  percentile  Float?
+  timeTakenMs Int?     @map("time_taken_ms")
+  data        Json?
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("mock_attempts")
+}
+
+// ============================================================
+// ACADEMY DOCUMENTS
+// ============================================================
+
+model AcademyDoc {
+  id              String   @id @default(cuid())
+  userId          String   @map("user_id")
+  fileId          String   @unique @map("file_id")
+  fileName        String   @map("file_name")
+  mimeType        String   @map("mime_type")
+  sizeBytes       Int?     @map("size_bytes")
+  status          String   @default("UPLOADED") // UPLOADED | PROCESSING | EXTRACTED | NORMALIZED | MAPPING | MAPPED | PARTIAL_MAPPING | FAILED
+  storagePath     String?  @map("storage_path")
+  topicsExtracted Int      @default(0) @map("topics_extracted")
+  topicsMapped    Int      @default(0) @map("topics_mapped")
+  errorMessage    String?  @map("error_message")
+  data            Json?
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([status])
+  @@map("academy_docs")
+}
+
+// ============================================================
+// EXAM WATCH
+// ============================================================
+
+model ExamSource {
+  id                 String   @id
+  organization       String
+  examId             String   @map("exam_id")
+  sourceType         String   @map("source_type")
+  title              String
+  titleTa            String?  @map("title_ta")
+  url                String
+  publishedAt        DateTime @map("published_at")
+  lastCheckedAt      DateTime @map("last_checked_at")
+  lastChangedAt      DateTime @map("last_changed_at")
+  contentHash        String   @map("content_hash")
+  verificationStatus String   @default("PENDING") @map("verification_status")
+  contentVersion     String   @map("content_version")
+  data               Json?
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  @@index([examId])
+  @@map("exam_sources")
+}
+
+model ExamChange {
+  id              String   @id @default(cuid())
+  sourceId        String   @map("source_id")
+  examId          String   @map("exam_id")
+  examCode        String   @map("exam_code")
+  changeType      String   @map("change_type")
+  titleEn         String   @map("title_en")
+  titleTa         String?  @map("title_ta")
+  descriptionEn   String   @map("description_en")
+  descriptionTa   String?  @map("description_ta")
+  previousValue   String?  @map("previous_value")
+  newValue        String?  @map("new_value")
+  effectiveDate   String?  @map("effective_date")
+  urgencyDays     Int?     @map("urgency_days")
+  detectedAt      DateTime @default(now()) @map("detected_at")
+
+  @@index([examId])
+  @@index([detectedAt])
+  @@map("exam_changes")
+}
+
+// ============================================================
+// NOTIFICATIONS
+// ============================================================
+
+model Notification {
+  id           String    @id @default(cuid())
+  userId       String    @map("user_id")
+  examId       String?   @map("exam_id")
+  type         String
+  titleEn      String    @map("title_en")
+  titleTa      String?   @map("title_ta")
+  bodyEn       String?   @map("body_en")
+  priority     String    @default("NORMAL")
+  read         Boolean   @default(false)
+  readAt       DateTime? @map("read_at")
+  actionTakenAt DateTime? @map("action_taken_at")
+  data         Json?
+  createdAt    DateTime  @default(now()) @map("created_at")
+
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([read])
+  @@map("notifications")
+}
+
+// ============================================================
+// ACCOUNT DELETION
+// ============================================================
+
+model DeletionJob {
+  id                  String   @id @default(cuid())
+  userId              String   @map("user_id")
+  stage               String   @default("CREATED") // CREATED | DB_DELETED | STORAGE_DELETED | AUTH_DELETED | VERIFIED | COMPLETED | FAILED
+  failedStage         String?  @map("failed_stage")
+  errorMessage        String?  @map("error_message")
+  recordsPurgedCount  Int      @default(0) @map("records_purged_count")
+  filesPurgedCount    Int      @default(0) @map("files_purged_count")
+  verifiedEmpty       Boolean  @default(false) @map("verified_empty")
+  stagesCompleted     String[] @map("stages_completed")
+  createdAt           DateTime @default(now()) @map("created_at")
+  updatedAt           DateTime @updatedAt @map("updated_at")
+
+  user                User     @relation(fields: [userId], references: [id], onDelete: Restrict) // Don't cascade — keep job as audit record
+
+  @@index([userId])
+  @@map("deletion_jobs")
+}
+
+// ============================================================
+// AI COST TRACKING
+// ============================================================
+
+model AiUsageLog {
+  id             String   @id @default(cuid())
+  userId         String   @map("user_id")
+  endpoint       String
+  model          String
+  latencyMs      Int      @map("latency_ms")
+  tokensEstimate Int      @default(0) @map("tokens_estimate")
+  cached         Boolean  @default(false)
+  timestamp      DateTime @default(now())
+
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([timestamp])
+  @@index([endpoint])
+  @@map("ai_usage_logs")
+}
+
+// ============================================================
+// STAGE 7B: ASPIRE CIRCLES & STUDY ROOMS
+// ============================================================
+
+model StudyRoom {
+  id              String            @id @default(cuid())
+  title           String
+  examId          String            @map("exam_id")
+  subjectId       String            @map("subject_id")
+  unitId          String?           @map("unit_id")
+  topicId         String            @map("topic_id")
+  studyObjective  String            @map("study_objective")
+  durationMinutes Int               @default(25) @map("duration_minutes")
+  hostUserId      String            @map("host_user_id")
+  hostName        String            @map("host_name")
+  status          String            @default("ACTIVE") // ACTIVE | COMPLETED
+  createdAt       DateTime          @default(now()) @map("created_at")
+  expiresAt       DateTime          @map("expires_at")
+
+  members         StudyRoomMember[]
+
+  @@index([examId])
+  @@index([topicId])
+  @@index([status])
+  @@map("study_rooms")
+}
+
+model StudyRoomMember {
+  id          String    @id @default(cuid())
+  roomId      String    @map("room_id")
+  userId      String    @map("user_id")
+  displayName String    @map("display_name")
+  avatarUrl   String?   @map("avatar_url")
+  joinedAt    DateTime  @default(now()) @map("joined_at")
+  lastSeenAt  DateTime  @default(now()) @map("last_seen_at")
+  isActive    Boolean   @default(true) @map("is_active")
+
+  room        StudyRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@unique([roomId, userId])
+  @@index([roomId])
+  @@index([userId])
+  @@map("study_room_members")
+}
+
+model CommunityPost {
+  id           String           @id @default(cuid())
+  examId       String           @map("exam_id")
+  subjectId    String           @map("subject_id")
+  unitId       String?          @map("unit_id")
+  topicId      String           @map("topic_id")
+  conceptId    String?          @map("concept_id")
+  authorUserId String           @map("author_user_id")
+  authorName   String           @map("author_name")
+  authorExam   String           @map("author_exam")
+  postType     String           @map("post_type") // QUESTION | MNEMONIC | EXAM_TRAP | EXPLANATION | STUDY_NOTE
+  provenance   String           @default("COMMUNITY") @map("provenance") // COMMUNITY | AI_GENERATED
+  title        String
+  content      String
+  whyItHelps   String?          @map("why_it_helps")
+  status       String           @default("ACTIVE") @map("status") // ACTIVE | REPORTED | REMOVED
+  createdAt    DateTime         @default(now()) @map("created_at")
+  updatedAt    DateTime         @updatedAt @map("updated_at")
+
+  replies      CommunityReply[]
+
+  @@index([examId])
+  @@index([topicId])
+  @@index([postType])
+  @@index([status])
+  @@map("community_posts")
+}
+
+model CommunityReply {
+  id              String        @id @default(cuid())
+  postId          String        @map("post_id")
+  authorUserId    String        @map("author_user_id")
+  authorName      String        @map("author_name")
+  content         String
+  isAiExplanation Boolean       @default(false) @map("is_ai_explanation")
+  status          String        @default("ACTIVE") @map("status") // ACTIVE | REPORTED | REMOVED
+  createdAt       DateTime      @default(now()) @map("created_at")
+
+  post            CommunityPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@index([postId])
+  @@index([status])
+  @@map("community_replies")
+}
+
+model CommunityReport {
+  id             String   @id @default(cuid())
+  targetType     String   @map("target_type") // POST | REPLY | ROOM
+  targetId       String   @map("target_id")
+  reporterUserId String   @map("reporter_user_id")
+  reason         String   // SPAM | HARASSMENT | WRONG_ACADEMIC_INFO | OFF_TOPIC | OTHER
+  details        String?
+  status         String   @default("PENDING") @map("status") // PENDING | REVIEWED | DISMISSED
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  @@index([targetType, targetId])
+  @@index([reporterUserId])
+  @@index([status])
+  @@map("community_reports")
+}
+

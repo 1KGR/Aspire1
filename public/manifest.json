@@ -1,0 +1,28 @@
+{
+  "name": "Aspire1 — Your Goal. One Clear Path.",
+  "short_name": "Aspire1",
+  "description": "Intelligent personal preparation system for serious competitive exam aspirants in India.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#121110",
+  "theme_color": "#121110",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "productivity", "study"],
+  "lang": "en",
+  "dir": "ltr",
+  "prefer_related_applications": false
+}

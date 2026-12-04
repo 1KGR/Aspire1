@@ -1,0 +1,102 @@
+name: Aspire1 CI
+
+on:
+  push:
+    branches: [ main, 'feature/**', 'fix/**', 'rc-*' ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    name: Typecheck + Build + Simulation Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Type check (frontend)
+        run: npx tsc --noEmit
+
+      - name: Build production bundle
+        run: npm run build
+        env:
+          NODE_ENV: production
+
+      - name: Run simulation tests (no external services required)
+        run: |
+          npm run dev -- --host 127.0.0.1 --port 5173 &
+          node -e "const start=Date.now();const check=()=>fetch('http://127.0.0.1:5173/api/health').then(r=>{if(r.ok){console.log('Server is healthy on port 5173');process.exit(0);}else setTimeout(check,500);}).catch(()=>{if(Date.now()-start>30000){console.error('Server timed out');process.exit(1);}else setTimeout(check,500);});check();"
+          node scripts/test_e2e_journey.cjs
+          node scripts/test_knowledge_graph.cjs
+          node scripts/test_phase11_exam_watch.cjs
+          node scripts/test_phase12_closed_beta.cjs
+          node scripts/test_phase13_beta.cjs
+          node scripts/test_rc2_production_backend.cjs
+          node scripts/test_rc3_infrastructure.cjs
+        env:
+          NODE_ENV: test
+          PORT: 5173
+          JWT_SECRET: ci-test-secret-min-32-chars-aspire1
+
+  security:
+    name: Security Audit
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Full history for secret scanning
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: npm audit (high severity)
+        run: npm audit --audit-level=high
+        continue-on-error: true  # Report but don't block on transitive deps
+
+      - name: Check for accidental secret exposure in source
+        run: |
+          # Check for common secret patterns in source files (not in .env)
+          echo "Scanning for potential secrets in source files..."
+          if grep -rn "AKIA[0-9A-Z]{16}" src/ server/ --include="*.ts" --include="*.js" --include="*.tsx"; then
+            echo "ERROR: Possible AWS key found in source"
+            exit 1
+          fi
+          if grep -rn "AIza[0-9A-Za-z\-_]{35}" src/ server/ --include="*.ts" --include="*.js" --include="*.tsx"; then
+            echo "ERROR: Possible Google API key found in source"
+            exit 1
+          fi
+          echo "Secret scan passed — no hardcoded credentials detected in source"
+
+      - name: Verify VITE_ prefix not used for secrets
+        run: |
+          if grep -rn "VITE_GEMINI\|VITE_API_KEY\|VITE_SECRET\|VITE_PASSWORD\|VITE_JWT" src/ --include="*.ts" --include="*.tsx" --include="*.js"; then
+            echo "ERROR: Secret variable with VITE_ prefix detected — would be exposed in client bundle"
+            exit 1
+          fi
+          echo "VITE_ prefix check passed"
+
+      - name: Verify .env not tracked
+        run: |
+          if git ls-files --error-unmatch .env 2>/dev/null; then
+            echo "ERROR: .env is tracked in git — remove it immediately"
+            exit 1
+          fi
+          echo ".env correctly excluded from git"

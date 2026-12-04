@@ -1,0 +1,26 @@
+# ==============================================================================
+# ASPIRE1 — RENDER.COM BLUEPRINT SPECIFICATION
+# One-Click Production Deployment with Managed PostgreSQL & Express Web Service
+# ==============================================================================
+
+services:
+  - type: web
+    name: aspire1-platform
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    region: singapore
+    plan: starter
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+      - key: MONGODB_URI
+        sync: false # Paste your MongoDB Atlas connection string securely
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: GEMINI_API_KEY
+        sync: false

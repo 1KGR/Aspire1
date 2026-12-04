@@ -1,0 +1,91 @@
+{
+  "step1_secretHygiene": {
+    "envIgnored": true,
+    "envExampleClean": true
+  },
+  "step2_geminiRealCalls": {
+    "generateLesson": {
+      "accepted": true,
+      "modelUsed": "gemini-3.5-flash-lite",
+      "latencyMs": 2493,
+      "structuredOutputParsed": true,
+      "responseSummary": {
+        "title": "Indian Polity: Writs - Articles 32 and 226",
+        "objective": "Master the constitutional provisions regarding Writs under Articles 32 and 226, ",
+        "memoryHook": "Remember the 5 Writs using the acronym 'H-M-P-C-Q': Habeas, Mandamus, Prohibition, Certiorari, Quo-Warranto. For Articles, think: '32 for SC, 226 for HC (High Court is Higher in scope)'."
+      }
+    },
+    "explainAnswer": {
+      "accepted": true,
+      "modelUsed": "gemini-3.5-flash-lite",
+      "latencyMs": 1537,
+      "structuredOutputParsed": true,
+      "responseSummary": {
+        "keyConcept": "Scope of Writ Jurisdiction (Fundamental Rights vs. Ordinary Legal Rights)",
+        "commonTrap": "Aspirants often confuse the territorial extent of jurisdiction with the substant"
+      }
+    },
+    "generatePracticeQuestions": {
+      "accepted": true,
+      "modelUsed": "gemini-3.5-flash-lite",
+      "latencyMs": 1551,
+      "structuredOutputParsed": true,
+      "count": 2,
+      "sampleQuestion": "Which of the following Articles under the Directive Principles of State Policy directs the"
+    },
+    "analyzeMistake": {
+      "accepted": true,
+      "modelUsed": "gemini-3.5-flash-lite",
+      "latencyMs": 975,
+      "structuredOutputParsed": true,
+      "responseSummary": {
+        "mistakeType": "CONCEPT_GAP",
+        "diagnostic": "You confused Article 32, which empowers the Supreme Court to issue writs specifi",
+        "actionItem": "Revise the 'Judiciary' chapter in Indian Polity, specifically creating a compari"
+      }
+    },
+    "aiCoach": {
+      "accepted": true,
+      "modelUsed": "gemini-3.5-flash-lite",
+      "latencyMs": 1115,
+      "structuredOutputParsed": true,
+      "responseSummary": {
+        "summary": "Welcome to Aspire1's daily TNPSC Group II study plan. Today's focus is on mastering Fundam",
+        "keyFocus": "Pay special attention to the nuances of Articles 12 to 35 and ensure a thorough understanding of the five types of Constitutional Writs (Article 32 & 226) as they are high-yield areas for the TNPSC Group II exam."
+      }
+    }
+  },
+  "step3_modelAudit": {
+    "gemini-3.6-flash": {
+      "status": "RATE_LIMITED_429",
+      "error": "Free tier rate limit / quota active"
+    },
+    "gemini-flash-latest": {
+      "status": "RATE_LIMITED_429",
+      "error": "Free tier rate limit / quota active"
+    },
+    "gemini-2.5-flash": {
+      "status": "DEPRECATED_404",
+      "error": "{\"error\":{\"code\":404,\"message\":\"This model models/gemini-2.5-flash is no longer available to new users. Please update yo"
+    }
+  },
+  "step4_failureResilience": {
+    "invalidCredential": {
+      "handled": true,
+      "detectedError": "{\"error\":{\"code\":400,\"message\":\"API key not valid. Please pass a valid API key.\"",
+      "gracefulBehavior": "Server catches error and returns educational fallback without crash"
+    },
+    "timeoutHandling": {
+      "handled": true,
+      "behavior": "Promise.race timeout activates fallback within 15000ms limit"
+    },
+    "malformedResponse": {
+      "handled": true,
+      "behavior": "Regex JSON guard fails safely, falling back to verified pedagogical curriculum"
+    }
+  },
+  "step5_secretLeakAudit": {
+    "bundleScannedFiles": 1,
+    "secretInClientBundle": false
+  }
+}

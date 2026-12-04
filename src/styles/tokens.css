@@ -1,0 +1,430 @@
+/* =========================================================
+   Aspire1 Design System Tokens
+   Visual Direction: Warm Obsidian Ink + Cotton Paper + Saffron Marigold + Terracotta Coral + Botanical Jade
+   Theme System: Full Dark, Light & Paper Mode Support (Anti-AI-Slop Human-Crafted Palette)
+   ========================================================= */
+
+:root {
+  /* Common Core Accents — Chola Bronze & Kora Cotton */
+  --accent-gold: #E09F3E;
+  --accent-gold-bright: #F4B956;
+  --accent-gold-glow: rgba(224, 159, 62, 0.24);
+  --accent-gold-subtle: rgba(224, 159, 62, 0.13);
+  --accent-gold-border: rgba(224, 159, 62, 0.45);
+
+  --accent-crimson: #E05A47;
+  --accent-crimson-soft: #F07B6A;
+  --accent-crimson-glow: rgba(224, 90, 71, 0.22);
+  --accent-crimson-subtle: rgba(224, 90, 71, 0.13);
+  --accent-crimson-border: rgba(224, 90, 71, 0.45);
+
+  --accent-cyan: #2EC4B6;
+  --accent-emerald: #34C77B;
+
+  /* Rapid Drill & High-Velocity Tactile Accents */
+  --accent-volt: #9EE44D;
+  --accent-volt-bright: #B8F272;
+  --accent-volt-glow: rgba(158, 228, 77, 0.30);
+  --accent-volt-subtle: rgba(158, 228, 77, 0.12);
+  --accent-volt-border: rgba(158, 228, 77, 0.48);
+  --matiks-dark-bg: #111114;
+  --matiks-surface: #18181C;
+  --matiks-surface-elevated: #212127;
+
+  /* ASPIRE1 Neo-Brutalist Tactical Tokens */
+  --codedex-bg: #111114;
+  --codedex-surface: #18181C;
+  --codedex-surface-raised: #212127;
+  --codedex-border: #2E2E36;
+  --codedex-border-dark: #000000;
+  --codedex-shadow-hard: 4px 4px 0px #000000;
+  --codedex-shadow-hard-sm: 2px 2px 0px #000000;
+  --codedex-shadow-hard-lg: 6px 6px 0px #000000;
+  --codedex-cyan: #2EC4B6;
+  --codedex-cyan-glow: rgba(46, 196, 182, 0.35);
+  --codedex-green: #34C77B;
+  --codedex-green-glow: rgba(52, 199, 123, 0.35);
+  --codedex-gold: #E09F3E;
+  --codedex-gold-glow: rgba(224, 159, 62, 0.35);
+  --codedex-purple: #C77DFF;
+  --codedex-purple-glow: rgba(199, 125, 255, 0.32);
+  --codedex-red: #E05A47;
+
+  /* Status Colors */
+  --status-success: #34C77B;
+  --status-success-bg: rgba(52, 199, 123, 0.14);
+  --status-success-border: rgba(52, 199, 123, 0.34);
+  --status-info: #2EC4B6;
+  --status-info-bg: rgba(46, 196, 182, 0.14);
+  --status-info-border: rgba(46, 196, 182, 0.32);
+
+  /* Typography Scale — Fraunces + Plus Jakarta Sans + Anek Tamil + JetBrains Mono */
+  --font-family-base: 'Plus Jakarta Sans', 'Anek Tamil', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-family-headline: 'Fraunces', 'Anek Tamil', 'Plus Jakarta Sans', serif;
+  --font-family-mono: 'JetBrains Mono', monospace;
+  --font-family-label: 'Plus Jakarta Sans', 'Anek Tamil', sans-serif;
+  --font-family-tamil: 'Anek Tamil', 'Plus Jakarta Sans', sans-serif;
+  --font-family-pixel: 'JetBrains Mono', monospace;
+
+  /* 3D / 4D Kinetic & Tactile Tokens */
+  --depth-surface-card: 0 4px 20px -2px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --depth-card-hover: 0 16px 36px -6px rgba(0, 0, 0, 0.65), 0 0 24px -2px rgba(245, 183, 49, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --depth-card-volt: 0 16px 36px -6px rgba(0, 0, 0, 0.65), 0 0 24px -2px rgba(158, 228, 77, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --btn-3d-gold: 0 4px 0 #9A6E1B, 0 8px 24px rgba(245, 183, 49, 0.30);
+  --btn-3d-gold-active: 0 1px 0 #9A6E1B, 0 2px 8px rgba(245, 183, 49, 0.2);
+  --btn-3d-volt: 0 4px 0 #5E9421, 0 8px 24px rgba(158, 228, 77, 0.30);
+  --btn-3d-volt-active: 0 1px 0 #5E9421, 0 2px 8px rgba(158, 228, 77, 0.2);
+  --btn-3d-dark: 0 4px 0 #09090B, 0 8px 20px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --btn-3d-dark-active: 0 1px 0 #09090B, 0 2px 6px rgba(0, 0, 0, 0.4);
+
+  --font-display: 34px;
+  --font-title-lg: 26px;
+  --font-title-md: 20px;
+  --font-card-title: 16px;
+  --font-body: 15px;
+  --font-caption: 13px;
+  --font-micro: 11px;
+
+  /* Line Heights */
+  --lh-tight: 1.25;
+  --lh-normal: 1.5;
+  --lh-relaxed: 1.65;
+  --lh-tamil: 1.75;
+
+  /* Spacing Scale */
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  /* Border Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-normal: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* =========================================================
+   DARK THEME (Default - Matte Obsidian Charcoal & Warm Alabaster)
+   ========================================================= */
+:root,
+html[data-theme="dark"],
+body[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces — Deep Tamarind Ink (Zero cold AI-blue tint) */
+  --bg-primary: #121110;
+  --bg-surface: #1B1917;
+  --bg-elevated: #25221F;
+  --bg-secondary: #171513;
+  --bg-tertiary: #2E2A26;
+  --bg-surface-hover: #302C28;
+  --bg-surface-active: #39342F;
+
+  /* Text — Warm Parchment & Stone */
+  --text-primary: #F4EFE6;
+  --text-secondary: #B8B0A2;
+  --text-muted: #857D71;
+  --text-inverse: #121110;
+
+  /* Codédex Tactical Tokens */
+  --codedex-bg: #121110;
+  --codedex-surface: #1B1917;
+  --codedex-surface-raised: #25221F;
+  --codedex-border: #332F2B;
+  --codedex-border-dark: #000000;
+  --codedex-cyan: #2EC4B6;
+  --codedex-green: #34C77B;
+  --codedex-gold: #E09F3E;
+  --codedex-purple: #C77DFF;
+  --codedex-red: #E05A47;
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-medium: rgba(255, 255, 255, 0.14);
+  --border-active: var(--accent-gold-border);
+
+  /* Card */
+  --card-bg: #18181C;
+  --card-elevated-bg: #212127;
+  --card-border: #000000;
+  --card-selected-bg: #242018;
+  --card-selected-border: rgba(245, 183, 49, 0.45);
+
+  /* Sidebar Tokens (Desktop Left Rail) */
+  --sidebar-bg: #0D0D10;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-header-border: rgba(255, 255, 255, 0.07);
+  --sidebar-text: #A8A69E;
+  --sidebar-text-muted: #72706A;
+  --sidebar-text-title: #F5F4F0;
+  --sidebar-hover-bg: rgba(255, 255, 255, 0.06);
+  --sidebar-hover-text: #FFFFFF;
+  --sidebar-active-bg: linear-gradient(90deg, rgba(245, 183, 49, 0.16) 0%, rgba(245, 183, 49, 0.03) 100%);
+  --sidebar-active-text: #F7F2E3;
+  --sidebar-footer-bg: #0A0A0C;
+  --sidebar-card-bg: #18181C;
+  --sidebar-card-border: #000000;
+
+  /* Topbar Tokens (Desktop Sticky Header) */
+  --topbar-bg: rgba(17, 17, 20, 0.90);
+  --topbar-border: rgba(255, 255, 255, 0.08);
+  --topbar-text: #F5F4F0;
+  --topbar-text-muted: #A8A69E;
+
+  /* Buttons */
+  --btn-primary-bg: #F5B731;
+  --btn-primary-text: #111114;
+  --btn-secondary-bg: #212127;
+  --btn-secondary-text: #F5F4F0;
+  --btn-secondary-border: rgba(255, 255, 255, 0.12);
+  --btn-crimson-bg: #D94E3E;
+  --btn-crimson-text: #FFFFFF;
+
+  /* Shadows & Glass */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.60);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.78);
+  --shadow-gold: 0 4px 22px rgba(245, 183, 49, 0.25);
+  --shadow-crimson: 0 4px 20px rgba(217, 78, 62, 0.28);
+  --glass-bg: rgba(24, 24, 28, 0.86);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --glass-blur: 20px;
+
+  /* Aliases & Backward Compatibility */
+  --color-bg-base: var(--bg-primary);
+  --color-bg-surface-1: var(--bg-surface);
+  --color-bg-surface-2: var(--bg-elevated);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-accent-gold: var(--accent-gold);
+  --color-accent-crimson: var(--accent-crimson);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-medium: var(--border-medium);
+  --color-border-focus: var(--accent-gold-border);
+  --surface-elevated: var(--bg-elevated);
+  --surface-card: var(--card-bg);
+  --surface-primary: var(--bg-primary);
+}
+
+/* =========================================================
+   LIGHT THEME (Warm Cotton Paper & Crisp Ink)
+   ========================================================= */
+html[data-theme="light"],
+body[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces — Warm Kora Cotton Paper (Zero Cold Hospital Glare) */
+  --bg-primary: #F6F1E7;
+  --bg-surface: #FFFDF8;
+  --bg-elevated: #EFE7D8;
+  --bg-secondary: #EAE2D3;
+  --bg-tertiary: #DFD5C3;
+  --bg-surface-hover: #E6DEC9;
+  --bg-surface-active: #DBD1B9;
+
+  /* Text — Crisp Fountain-Pen Charcoal with WCAG AAA Contrast */
+  --text-primary: #1C1917;
+  --text-secondary: #4D463F;
+  --text-muted: #6B6257;
+  --text-inverse: #FFFDF8;
+
+  /* Codédex Tactical Tokens in Light Mode */
+  --codedex-bg: #F6F1E7;
+  --codedex-surface: #FFFDF8;
+  --codedex-surface-raised: #EFE7D8;
+  --codedex-border: #000000;
+  --codedex-border-dark: #000000;
+  --codedex-shadow-hard: 4px 4px 0px #000000;
+  --codedex-shadow-hard-sm: 2px 2px 0px #000000;
+  --codedex-shadow-hard-lg: 6px 6px 0px #000000;
+  --codedex-cyan: #0F766E;
+  --codedex-cyan-glow: rgba(15, 118, 110, 0.22);
+  --codedex-green: #15803D;
+  --codedex-green-glow: rgba(21, 128, 61, 0.22);
+  --codedex-gold: #B56E14;
+  --codedex-gold-glow: rgba(181, 110, 20, 0.22);
+  --codedex-purple: #7E3AF2;
+  --codedex-purple-glow: rgba(126, 58, 242, 0.22);
+  --codedex-red: #C2412D;
+
+  /* Calibrated High-Contrast Accents for Light Mode */
+  --accent-gold: #B56E14;
+  --accent-gold-bright: #D1841F;
+  --accent-gold-glow: rgba(181, 110, 20, 0.18);
+  --accent-gold-subtle: rgba(181, 110, 20, 0.10);
+  --accent-gold-border: rgba(181, 110, 20, 0.42);
+  --accent-cyan: #0F766E;
+  --accent-emerald: #15803D;
+
+  --accent-crimson: #C2412D;
+  --accent-crimson-soft: #DC4B3B;
+  --accent-crimson-glow: rgba(201, 59, 43, 0.18);
+  --accent-crimson-subtle: rgba(201, 59, 43, 0.09);
+  --accent-crimson-border: rgba(201, 59, 43, 0.42);
+
+  /* Borders */
+  --border-subtle: #E2DDD0;
+  --border-medium: #CCC5B5;
+  --border-active: #B87308;
+
+  /* Card */
+  --card-bg: #FFFFFF;
+  --card-elevated-bg: #FCFBF7;
+  --card-border: #000000;
+  --card-selected-bg: #FFF8E6;
+  --card-selected-border: #D98A0C;
+
+  /* Sidebar Tokens (Desktop Left Rail) */
+  --sidebar-bg: #FBF9F4;
+  --sidebar-border: #E2DDD0;
+  --sidebar-header-border: #E2DDD0;
+  --sidebar-text: #4C4942;
+  --sidebar-text-muted: #7A766C;
+  --sidebar-text-title: #171614;
+  --sidebar-hover-bg: #EDEAE0;
+  --sidebar-hover-text: #171614;
+  --sidebar-active-bg: linear-gradient(90deg, rgba(245, 183, 49, 0.22) 0%, rgba(245, 183, 49, 0.04) 100%);
+  --sidebar-active-text: #171614;
+  --sidebar-footer-bg: #F2EFE6;
+  --sidebar-card-bg: #FFFFFF;
+  --sidebar-card-border: #DDD7C8;
+
+  /* Topbar Tokens (Desktop Sticky Header) */
+  --topbar-bg: rgba(246, 244, 238, 0.92);
+  --topbar-border: #E2DDD0;
+  --topbar-text: #171614;
+  --topbar-text-muted: #5E5B52;
+
+  /* Buttons */
+  --btn-primary-bg: #F5B731;
+  --btn-primary-text: #171614;
+  --btn-secondary-bg: #EDEAE0;
+  --btn-secondary-text: #171614;
+  --btn-secondary-border: #CCC5B5;
+  --btn-crimson-bg: #C93B2B;
+  --btn-crimson-text: #FFFFFF;
+
+  /* Shadows & Glass */
+  --shadow-sm: 0 2px 6px rgba(23, 22, 20, 0.05);
+  --shadow-md: 0 6px 18px rgba(23, 22, 20, 0.08);
+  --shadow-lg: 0 14px 34px rgba(23, 22, 20, 0.12);
+  --shadow-gold: 0 4px 16px rgba(245, 183, 49, 0.24);
+  --shadow-crimson: 0 4px 16px rgba(201, 59, 43, 0.20);
+  --glass-bg: rgba(255, 255, 255, 0.92);
+  --glass-border: #E2DDD0;
+  --glass-blur: 16px;
+
+  /* Aliases & Backward Compatibility */
+  --color-bg-base: var(--bg-primary);
+  --color-bg-surface-1: var(--bg-surface);
+  --color-bg-surface-2: var(--bg-elevated);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-accent-gold: var(--accent-gold);
+  --color-accent-crimson: var(--accent-crimson);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-medium: var(--border-medium);
+  --color-border-focus: var(--accent-gold);
+  --surface-elevated: var(--bg-elevated);
+  --surface-card: var(--card-bg);
+  --surface-primary: var(--bg-primary);
+}
+
+/* =========================================================
+   SCHOLARLY PAPER / E-INK THEME (Eye-Comfort Exam Reader)
+   ========================================================= */
+html[data-theme="paper"],
+body[data-theme="paper"] {
+  color-scheme: light;
+
+  /* Surfaces — Archival Cream & Warm Manuscript Paper */
+  --bg-primary: #F8F6F0;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F1ECE1;
+  --bg-secondary: #EFECE3;
+  --bg-tertiary: #E5DFD1;
+  --bg-surface-hover: #E8E2D4;
+  --bg-surface-active: #DFD7C5;
+
+  /* Text — Deep Charcoal & Warm Black Ink */
+  --text-primary: #1F1E1B;
+  --text-secondary: #4A463D;
+  --text-muted: #736E62;
+  --text-inverse: #FFFFFF;
+
+  /* Borders */
+  --border-subtle: #E2DBD0;
+  --border-medium: #CFC5B4;
+  --border-active: #982B1C;
+
+  /* Card */
+  --card-bg: #FFFFFF;
+  --card-elevated-bg: #F9F7F2;
+  --card-border: #DCD4C5;
+  --card-selected-bg: #FBF4E8;
+  --card-selected-border: #982B1C;
+
+  /* Accent Colors for Paper Mode */
+  --accent-gold: #9D7528;
+  --accent-gold-hover: #B88B32;
+  --accent-crimson: #982B1C;
+  --accent-emerald: #1B6E45;
+
+  /* Sidebar Tokens */
+  --sidebar-bg: #F4EFE6;
+  --sidebar-border: #DDD6C7;
+  --sidebar-header-border: #DDD6C7;
+  --sidebar-text: #3D3930;
+  --sidebar-text-muted: #7A7468;
+  --sidebar-text-title: #1F1E1B;
+  --sidebar-hover-bg: #EAE4D7;
+  --sidebar-hover-text: #1F1E1B;
+  --sidebar-active-bg: #E3DBCB;
+  --sidebar-active-text: #982B1C;
+  --sidebar-footer-bg: #ECE6DA;
+  --sidebar-card-bg: #FFFFFF;
+  --sidebar-card-border: #D8D0C0;
+
+  /* Button Tokens */
+  --btn-primary-bg: #982B1C;
+  --btn-primary-text: #FFFFFF;
+  --btn-primary-hover: #7E2316;
+  --btn-secondary-bg: #FFFFFF;
+  --btn-secondary-text: #1F1E1B;
+  --btn-secondary-border: #CFC5B4;
+  --btn-secondary-hover: #F2ECE0;
+
+  /* Shadows for Paper Mode */
+  --shadow-sm: 0 1px 3px rgba(31, 30, 27, 0.08);
+  --shadow-md: 0 4px 12px rgba(31, 30, 27, 0.10);
+  --shadow-lg: 0 10px 28px rgba(31, 30, 27, 0.12);
+  --glass-bg: rgba(248, 246, 240, 0.94);
+  --glass-border: #DCD4C5;
+
+  /* Aliases */
+  --color-bg-base: var(--bg-primary);
+  --color-bg-surface-1: var(--bg-surface);
+  --color-bg-surface-2: var(--bg-elevated);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-accent-gold: var(--accent-gold);
+  --color-accent-crimson: var(--accent-crimson);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-medium: var(--border-medium);
+  --color-border-focus: var(--accent-crimson);
+  --surface-elevated: var(--bg-elevated);
+  --surface-card: var(--card-bg);
+  --surface-primary: var(--bg-primary);
+}

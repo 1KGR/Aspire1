@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: aspire1-platform:latest
+    container_name: aspire1_app
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - DATABASE_URL=postgresql://aspire_user:aspire_secure_pass_2026@db:5432/aspire1_production?schema=public
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GROQ_API_KEY=${GROQ_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - CORS_ORIGINS=http://localhost:3001,http://localhost:5173
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - aspire_data:/app/server/data
+
+  db:
+    image: postgres:16-alpine
+    container_name: aspire1_postgres
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=aspire_user
+      - POSTGRES_PASSWORD=aspire_secure_pass_2026
+      - POSTGRES_DB=aspire1_production
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aspire_user -d aspire1_production"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  aspire_data:
+  postgres_data:

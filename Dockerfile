@@ -29,7 +29,6 @@ FROM node:20-alpine AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
-ENV PORT=3001
 
 # Add secure non-root user
 RUN addgroup --system --gid 1001 nodejs && \
@@ -57,11 +56,11 @@ RUN mkdir -p /app/server/data && chown -R aspire1:nodejs /app/server/data
 
 USER aspire1
 
-EXPOSE 3001
+EXPOSE 10000
 
 # Health check probe against Express /healthz endpoint
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-  CMD wget --no-verbose --tries=1 --spider http://localhost:3001/healthz || exit 1
+  CMD wget --no-verbose --tries=1 --spider http://localhost:${PORT:-3001}/healthz || exit 1
 
 # Start production server with automated Prisma migration support
 CMD ["./scripts/start_production.sh"]

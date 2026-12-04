@@ -113,7 +113,7 @@ function buildConfig(): AppConfig {
 
   const corsOrigins =
     env === 'production'
-      ? [readEnv('CORS_ORIGIN') ?? 'https://aspire1.app']
+      ? (readEnv('CORS_ORIGINS') ?? readEnv('CORS_ORIGIN') ?? 'https://aspire1.app').split(',')
       : ['http://localhost:5173', 'http://localhost:3001', 'http://127.0.0.1:5173'];
 
   const config: AppConfig = {

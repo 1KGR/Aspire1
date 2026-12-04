@@ -135,7 +135,7 @@ export class StudyCircleService {
     hostName?: string;
   }): Promise<{ success: boolean; room?: StudyRoom; error?: string }> {
     try {
-      const res = await fetch(apiUrl('/api/community/rooms', {
+      const res = await fetch(apiUrl('/api/community/rooms'), {
         method: 'POST',
         headers: this.getAuthHeaders(),
         body: JSON.stringify(room),
@@ -332,7 +332,7 @@ export class StudyCircleService {
     authorName?: string;
   }): Promise<{ success: boolean; post?: CommunityPost; error?: string }> {
     try {
-      const res = await fetch(apiUrl('/api/community/posts', {
+      const res = await fetch(apiUrl('/api/community/posts'), {
         method: 'POST',
         headers: this.getAuthHeaders(),
         body: JSON.stringify(post),
@@ -451,7 +451,7 @@ export class StudyCircleService {
     details?: string;
   }): Promise<{ success: boolean; message?: string; error?: string }> {
     try {
-      const res = await fetch(apiUrl('/api/community/reports', {
+      const res = await fetch(apiUrl('/api/community/reports'), {
         method: 'POST',
         headers: this.getAuthHeaders(),
         body: JSON.stringify(report),
@@ -597,7 +597,7 @@ export class StudyCircleService {
     reason: string;
   }): Promise<{ success: boolean; decision?: ModerationDecisionRecord; error?: string }> {
     try {
-      const res = await fetch(apiUrl('/api/moderation/action', {
+      const res = await fetch(apiUrl('/api/moderation/action'), {
         method: 'POST',
         headers: this.getAuthHeaders(),
         body: JSON.stringify(params),
@@ -617,7 +617,7 @@ export class StudyCircleService {
    */
   public static async getModerationStats(): Promise<any> {
     try {
-      const res = await fetch(apiUrl('/api/moderation/stats', {
+      const res = await fetch(apiUrl('/api/moderation/stats'), {
         headers: this.getAuthHeaders(),
       });
       if (res.ok) {

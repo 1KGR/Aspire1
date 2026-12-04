@@ -95,7 +95,7 @@ class MascotAiService {
 
     try {
       // Attempt backend AI coach call with short timeout
-      const response = await fetch(apiUrl('/api/ai/coach', {
+      const response = await fetch(apiUrl('/api/ai/coach'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

@@ -197,7 +197,7 @@ export class PersistenceService {
     const token = typeof localStorage !== 'undefined' ? localStorage.getItem('aura_auth_token') : null;
     if (token) {
       try {
-        await fetch(apiUrl('/api/user/delete-account', {
+        await fetch(apiUrl('/api/user/delete-account'), {
           method: 'POST',
           headers: {
             Authorization: `Bearer ${token}`,

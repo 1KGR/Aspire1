@@ -46,7 +46,7 @@ export class ExamWatchClientService {
       const headers: Record<string, string> = {};
       if (token) headers['Authorization'] = `Bearer ${token}`;
 
-      const res = await fetch(apiUrl('/api/notifications', { headers });
+      const res = await fetch(apiUrl('/api/notifications'), { headers });
       if (res.ok) {
         const data = await res.json();
         const notifs = data.notifications || [];
@@ -139,7 +139,7 @@ export class ExamWatchClientService {
     try {
       const headers: Record<string, string> = {};
       if (token) headers['Authorization'] = `Bearer ${token}`;
-      const res = await fetch(apiUrl('/api/exam-watch/what-changed', { headers });
+      const res = await fetch(apiUrl('/api/exam-watch/what-changed'), { headers });
       if (res.ok) {
         return await res.json();
       }

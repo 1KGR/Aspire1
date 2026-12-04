@@ -51,7 +51,7 @@ export class AIClientService {
     }
 
     try {
-      const res = await fetch(apiUrl('/api/ai/generate-lesson', {
+      const res = await fetch(apiUrl('/api/ai/generate-lesson'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ topicId, language, depth }),
@@ -92,7 +92,7 @@ export class AIClientService {
     if (cached) return cached;
 
     try {
-      const res = await fetch(apiUrl('/api/ai/explain-answer', {
+      const res = await fetch(apiUrl('/api/ai/explain-answer'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ questionId, selectedAnswer, language }),
@@ -122,7 +122,7 @@ export class AIClientService {
     if (cached) return cached;
 
     try {
-      const res = await fetch(apiUrl('/api/ai/generate-quick-check', {
+      const res = await fetch(apiUrl('/api/ai/generate-quick-check'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ topicId, language }),
@@ -148,7 +148,7 @@ export class AIClientService {
    */
   static async generatePracticeQuestions(topicId: string, count: number = 3, language: 'en' | 'ta' = 'ta'): Promise<any[]> {
     try {
-      const res = await fetch(apiUrl('/api/ai/generate-practice', {
+      const res = await fetch(apiUrl('/api/ai/generate-practice'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ topicId, count, language }),
@@ -166,7 +166,7 @@ export class AIClientService {
    */
   static async analyzeMistake(mistake: any, language: 'en' | 'ta' = 'ta'): Promise<any> {
     try {
-      const res = await fetch(apiUrl('/api/ai/analyze-mistake', {
+      const res = await fetch(apiUrl('/api/ai/analyze-mistake'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ mistake, language }),
@@ -188,7 +188,7 @@ export class AIClientService {
    */
   static async generateMemoryHook(concept: string, language: 'en' | 'ta' = 'ta'): Promise<any> {
     try {
-      const res = await fetch(apiUrl('/api/ai/memory-hook', {
+      const res = await fetch(apiUrl('/api/ai/memory-hook'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ concept, language }),
@@ -210,7 +210,7 @@ export class AIClientService {
    */
   static async generateDailyPlanExplanation(tasks: any[], language: 'en' | 'ta' = 'ta'): Promise<any> {
     try {
-      const res = await fetch(apiUrl('/api/ai/daily-plan-explanation', {
+      const res = await fetch(apiUrl('/api/ai/daily-plan-explanation'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ tasks, language }),

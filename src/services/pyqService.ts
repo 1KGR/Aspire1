@@ -155,7 +155,7 @@ class PyqService {
     this.saveToStorage();
 
     // Also fire background telemetry sync
-    fetch(apiUrl('/api/study/pyqs/record-attempt', {
+    fetch(apiUrl('/api/study/pyqs/record-attempt'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ questionId, selectedOption, isCorrect }),

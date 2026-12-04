@@ -17,7 +17,7 @@ export class AuthService {
     const isDev = !import.meta.env.PROD;
 
     try {
-      const response = await fetch(apiUrl('/api/auth/send-otp', {
+      const response = await fetch(apiUrl('/api/auth/send-otp'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ emailOrPhone }),
@@ -50,7 +50,7 @@ export class AuthService {
     const isDev = !import.meta.env.PROD;
 
     try {
-      const response = await fetch(apiUrl('/api/auth/verify-otp', {
+      const response = await fetch(apiUrl('/api/auth/verify-otp'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ emailOrPhone, otp }),
@@ -115,7 +115,7 @@ export class AuthService {
     const isDev = !import.meta.env.PROD;
 
     try {
-      const response = await fetch(apiUrl('/api/auth/google', {
+      const response = await fetch(apiUrl('/api/auth/google'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
       });
@@ -196,7 +196,7 @@ export class AuthService {
     const token = this.getStoredToken();
     try {
       if (token) {
-        await fetch(apiUrl('/api/user/purge', {
+        await fetch(apiUrl('/api/user/purge'), {
           method: 'DELETE',
           headers: { Authorization: `Bearer ${token}` },
         });
@@ -217,7 +217,7 @@ export class AuthService {
     const token = this.getStoredToken();
     try {
       if (token) {
-        const res = await fetch(apiUrl('/api/user/export', {
+        const res = await fetch(apiUrl('/api/user/export'), {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (res.ok) return await res.json();

@@ -88,7 +88,7 @@ class PushNotificationClient {
       }
 
       // Sync subscription with backend
-      await fetch(apiUrl('/api/notifications/subscribe', {
+      await fetch(apiUrl('/api/notifications/subscribe'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

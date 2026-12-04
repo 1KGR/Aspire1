@@ -166,7 +166,7 @@ export class BetaAnalyticsService {
     };
 
     try {
-      const response = await fetch(apiUrl('/api/beta/events', {
+      const response = await fetch(apiUrl('/api/beta/events'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(batch),
@@ -217,7 +217,7 @@ export class BetaAnalyticsService {
         clientTimestamp: new Date().toISOString(),
       };
 
-      const res = await fetch(apiUrl('/api/beta/events', {
+      const res = await fetch(apiUrl('/api/beta/events'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(batch),
@@ -240,7 +240,7 @@ export class BetaAnalyticsService {
       this.eventBuffer = [];
       localStorage.removeItem(BETA_OFFLINE_QUEUE_KEY);
       
-      const response = await fetch(apiUrl('/api/beta/reset', {
+      const response = await fetch(apiUrl('/api/beta/reset'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ participantId: this.config.participantId }),
@@ -273,7 +273,7 @@ export class BetaAnalyticsService {
     comment?: string
   ): Promise<boolean> {
     try {
-      const res = await fetch(apiUrl('/api/beta/feedback', {
+      const res = await fetch(apiUrl('/api/beta/feedback'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -299,7 +299,7 @@ export class BetaAnalyticsService {
     trustedInfo?: 'YES' | 'DOUBTS' | 'NO'
   ): Promise<boolean> {
     try {
-      const res = await fetch(apiUrl('/api/beta/trust-feedback', {
+      const res = await fetch(apiUrl('/api/beta/trust-feedback'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -329,7 +329,7 @@ export class BetaAnalyticsService {
     comment?: string;
   }): Promise<boolean> {
     try {
-      const res = await fetch(apiUrl('/api/beta/language-feedback', {
+      const res = await fetch(apiUrl('/api/beta/language-feedback'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -354,7 +354,7 @@ export class BetaAnalyticsService {
     durationMs?: number
   ): Promise<boolean> {
     try {
-      const res = await fetch(apiUrl('/api/beta/errors', {
+      const res = await fetch(apiUrl('/api/beta/errors'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

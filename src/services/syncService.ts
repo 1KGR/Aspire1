@@ -108,7 +108,7 @@ export class SyncService {
       }
 
       // Send to server /api/sync/push
-      const res = await fetch(apiUrl('/api/sync/push', {
+      const res = await fetch(apiUrl('/api/sync/push'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -150,7 +150,7 @@ export class SyncService {
     if (!token) return null;
 
     try {
-      const res = await fetch(apiUrl('/api/sync/pull', {
+      const res = await fetch(apiUrl('/api/sync/pull'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

@@ -51,7 +51,7 @@ class StudyAiService {
    */
   async getProviderStatus(): Promise<StudyAiProviderStatus> {
     try {
-      const res = await fetch(apiUrl('/api/ai/study/status', {
+      const res = await fetch(apiUrl('/api/ai/study/status'), {
         headers: { ...this.getAuthHeader() },
       });
       if (res.ok) {
@@ -76,7 +76,7 @@ class StudyAiService {
     options?: { subject?: string; unit?: string; topic?: string; level?: string; language?: 'en' | 'ta' | 'both' }
   ): Promise<GroqExplanationResult> {
     try {
-      const res = await fetch(apiUrl('/api/ai/study/explain', {
+      const res = await fetch(apiUrl('/api/ai/study/explain'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -140,7 +140,7 @@ class StudyAiService {
     source: 'GROQ_AI' | 'FALLBACK';
   }> {
     try {
-      const res = await fetch(apiUrl('/api/ai/study/generate-quiz', {
+      const res = await fetch(apiUrl('/api/ai/study/generate-quiz'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -209,7 +209,7 @@ class StudyAiService {
     topic?: string;
   }): Promise<GroqAnswerEvaluationResult> {
     try {
-      const res = await fetch(apiUrl('/api/ai/study/evaluate-answer', {
+      const res = await fetch(apiUrl('/api/ai/study/evaluate-answer'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -272,7 +272,7 @@ class StudyAiService {
     modelUsed: string;
   }> {
     try {
-      const res = await fetch(apiUrl('/api/ai/study/adaptive-practice', {
+      const res = await fetch(apiUrl('/api/ai/study/adaptive-practice'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -337,7 +337,7 @@ class StudyAiService {
     topic?: string;
   }): Promise<GroqTeachMeResult> {
     try {
-      const res = await fetch(apiUrl('/api/ai/study/teach-me', {
+      const res = await fetch(apiUrl('/api/ai/study/teach-me'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -453,7 +453,7 @@ class StudyAiService {
     language?: 'en' | 'ta' | 'both';
   }): Promise<QuestionTeachingResult> {
     try {
-      const res = await fetch(apiUrl('/api/ai/study/teach-question', {
+      const res = await fetch(apiUrl('/api/ai/study/teach-question'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -520,7 +520,7 @@ class StudyAiService {
     language?: 'en' | 'ta' | 'both';
   }): Promise<RevisionCardsResult> {
     try {
-      const res = await fetch(apiUrl('/api/ai/study/revision', {
+      const res = await fetch(apiUrl('/api/ai/study/revision'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -590,7 +590,7 @@ class StudyAiService {
     source: 'ORCHESTRATOR_DETERMINISTIC';
   }> {
     try {
-      const res = await fetch(apiUrl('/api/ai/study/recommend-next', {
+      const res = await fetch(apiUrl('/api/ai/study/recommend-next'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -648,7 +648,7 @@ class StudyAiService {
     concept?: string;
   }): Promise<OpenAiMistakeDiagnosisResult> {
     try {
-      const res = await fetch(apiUrl('/api/ai/study/classify-mistake', {
+      const res = await fetch(apiUrl('/api/ai/study/classify-mistake'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -747,7 +747,7 @@ class StudyAiService {
     difficulty?: 'EASY' | 'MEDIUM' | 'HARD';
   }): Promise<OpenAiSimilarQuestionResult> {
     try {
-      const res = await fetch(apiUrl('/api/ai/study/similar-question', {
+      const res = await fetch(apiUrl('/api/ai/study/similar-question'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -799,7 +799,7 @@ class StudyAiService {
     ragCorpusIndexed: number;
   }> {
     try {
-      const res = await fetch(apiUrl('/api/ai/custom/status', {
+      const res = await fetch(apiUrl('/api/ai/custom/status'), {
         headers: { ...this.getAuthHeader() },
       });
       if (res.ok) return await res.json();
@@ -828,7 +828,7 @@ class StudyAiService {
     latencyMs: number;
   }> {
     try {
-      const res = await fetch(apiUrl('/api/ai/custom/ask', {
+      const res = await fetch(apiUrl('/api/ai/custom/ask'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
